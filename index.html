@@ -9,123 +9,45 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Destek Takip">
   <title>KMBB Destek Personeli Takip</title>
-  <link rel="manifest" href="./manifest.json">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="manifest" href="/destek-personeli/manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="/destek-personeli/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/destek-personeli/apple-touch-icon.png">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      width: 100%;
-      height: 100%;
-      height: 100dvh;
-      overflow: hidden;
+      width: 100%; height: 100%; height: 100dvh; overflow: hidden;
       background: #0F766E;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
-    #appFrame {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: none;
-      background: #F1F5F9;
-      z-index: 1;
-    }
+    #appFrame { position: fixed; inset: 0; width: 100%; height: 100%; border: none; background: #F1F5F9; z-index: 1; }
     #splash {
-      position: fixed;
-      inset: 0;
-      z-index: 20;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
+      position: fixed; inset: 0; z-index: 20;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
       background: linear-gradient(160deg, #0F766E 0%, #0B4F4A 100%);
-      color: #fff;
-      text-align: center;
-      padding: 24px;
-      transition: opacity 0.28s ease;
+      color: #fff; text-align: center; padding: 24px; transition: opacity 0.28s ease;
     }
     #splash.hide { opacity: 0; pointer-events: none; }
     #splash img { width: 88px; height: 88px; border-radius: 20px; box-shadow: 0 10px 28px rgba(0,0,0,0.28); }
-    #splash h1 { font-size: 18px; font-weight: 800; letter-spacing: 0.2px; }
+    #splash h1 { font-size: 18px; font-weight: 800; }
     #splash p { font-size: 13px; opacity: 0.9; }
-    .spinner {
-      width: 30px; height: 30px;
-      border: 3px solid rgba(255,255,255,0.28);
-      border-top-color: #fff;
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-    }
+    .spinner { width: 30px; height: 30px; border: 3px solid rgba(255,255,255,0.28); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
     #installBar {
-      display: none;
-      position: fixed;
-      left: 12px;
-      right: 12px;
-      top: calc(10px + env(safe-area-inset-top));
-      z-index: 30;
-      background: #0F172A;
-      color: #fff;
-      border-radius: 14px;
-      padding: 10px 12px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.32);
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 12.5px;
+      display: none; position: fixed; left: 12px; right: 12px; top: calc(10px + env(safe-area-inset-top)); z-index: 30;
+      background: #0F172A; color: #fff; border-radius: 14px; padding: 10px 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.32); align-items: center; justify-content: space-between; gap: 10px; font-size: 12.5px;
     }
     #installBar.show { display: flex; }
-    #installBtn {
-      background: #10B981;
-      color: #06281E;
-      border: none;
-      border-radius: 9px;
-      padding: 8px 13px;
-      font-weight: 800;
-      font-size: 12.5px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    #installClose {
-      background: transparent;
-      border: none;
-      color: #94A3B8;
-      font-size: 18px;
-      line-height: 1;
-      padding: 4px 6px;
-      cursor: pointer;
-    }
-    #offlineBox {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 25;
-      background: #0F766E;
-      color: #fff;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      padding: 28px;
-      text-align: center;
-    }
+    #installBtn { background: #10B981; color: #06281E; border: none; border-radius: 9px; padding: 8px 13px; font-weight: 800; font-size: 12.5px; cursor: pointer; white-space: nowrap; }
+    #installClose { background: transparent; border: none; color: #94A3B8; font-size: 18px; line-height: 1; padding: 4px 6px; cursor: pointer; }
+    #offlineBox { display: none; position: fixed; inset: 0; z-index: 25; background: #0F766E; color: #fff; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 28px; text-align: center; }
     #offlineBox.show { display: flex; }
-    #retryBtn {
-      background: #fff;
-      color: #0F766E;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 20px;
-      font-weight: 800;
-      font-size: 14px;
-      cursor: pointer;
-    }
+    #retryBtn { background: #fff; color: #0F766E; border: none; border-radius: 10px; padding: 10px 20px; font-weight: 800; font-size: 14px; cursor: pointer; }
   </style>
 </head>
 <body>
   <div id="splash">
-    <img src="./icon-192.png" alt="KMBB">
+    <img src="/destek-personeli/icon-192.png" alt="KMBB">
     <h1>KMBB Destek Personeli Takip</h1>
     <p>7/24 Bulut sistemine bağlanılıyor...</p>
     <div class="spinner"></div>
@@ -155,6 +77,7 @@
 
   <script>
     (function() {
+      var APP_URL = "https://script.google.com/macros/s/AKfycbyBhZkzvEioEHbMVQdNPgREFgQjxZWG65MXI9eUUEplT1hNjOhEIVlIAvmuDa62oH18/exec";
       var splash = document.getElementById('splash');
       var frame = document.getElementById('appFrame');
       var installBar = document.getElementById('installBar');
@@ -164,41 +87,58 @@
       var offlineBox = document.getElementById('offlineBox');
       var retryBtn = document.getElementById('retryBtn');
       var deferredPrompt = null;
+      var wasOffline = !navigator.onLine;
 
-      function hideSplash() {
-        if (splash) splash.classList.add('hide');
+      // Register Service Worker IMMEDIATELY — never wait for cross-origin iframe load!
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker
+          .register('/destek-personeli/sw.js', { scope: '/destek-personeli/' })
+          .catch(function(err) { console.warn('SW register:', err); });
+      }
+
+      function hideSplash() { if (splash) splash.classList.add('hide'); }
+      function reloadFrame() {
+        if (splash) splash.classList.remove('hide');
+        frame.src = APP_URL + (APP_URL.indexOf('?') >= 0 ? '&' : '?') + '_t=' + Date.now();
       }
       frame.addEventListener('load', hideSplash);
       setTimeout(hideSplash, 4500);
 
-      function checkOnline() {
-        if (!navigator.onLine) {
-          offlineBox.classList.add('show');
-        } else {
-          offlineBox.classList.remove('show');
-        }
-      }
       window.addEventListener('online', function() {
         offlineBox.classList.remove('show');
-        frame.src = frame.src;
-      });
-      window.addEventListener('offline', checkOnline);
-      retryBtn.addEventListener('click', function() {
-        if (navigator.onLine) {
-          offlineBox.classList.remove('show');
-          frame.src = "https://script.google.com/macros/s/AKfycbyBhZkzvEioEHbMVQdNPgREFgQjxZWG65MXI9eUUEplT1hNjOhEIVlIAvmuDa62oH18/exec";
+        if (wasOffline) {
+          wasOffline = false;
+          reloadFrame();
         }
       });
-      checkOnline();
+      window.addEventListener('offline', function() {
+        wasOffline = true;
+        offlineBox.classList.add('show');
+      });
+      retryBtn.addEventListener('click', function() {
+        if (navigator.onLine) {
+          wasOffline = false;
+          offlineBox.classList.remove('show');
+          reloadFrame();
+        }
+      });
+      if (!navigator.onLine) offlineBox.classList.add('show');
+
+      // Safe reload bridge from embedded Google Apps Script (no white screen!)
+      window.addEventListener('message', function(event) {
+        var okOrigin =
+          event.origin === 'https://script.google.com' ||
+          /^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/i.test(event.origin);
+        if (!okOrigin || !event.data || event.data.type !== 'KMBB_RELOAD') return;
+        reloadFrame();
+      });
 
       var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 
       window.addEventListener('beforeinstallprompt', function(e) {
         e.preventDefault();
         deferredPrompt = e;
-        if (!isStandalone) {
-          installBar.classList.add('show');
-        }
+        if (!isStandalone) installBar.classList.add('show');
       });
 
       installBtn.addEventListener('click', function() {
@@ -207,32 +147,24 @@
           return;
         }
         deferredPrompt.prompt();
-        deferredPrompt.userChoice.finally(function() {
+        deferredPrompt.userChoice.then(function(choice) {
+          if (choice && choice.outcome === 'accepted') {
+            installText.textContent = 'Uygulama kuruluyor...';
+          }
+        }).finally(function() {
           deferredPrompt = null;
           installBar.classList.remove('show');
         });
       });
 
-      installClose.addEventListener('click', function() {
-        installBar.classList.remove('show');
-      });
+      installClose.addEventListener('click', function() { installBar.classList.remove('show'); });
+      window.addEventListener('appinstalled', function() { installBar.classList.remove('show'); });
 
-      window.addEventListener('appinstalled', function() {
-        installBar.classList.remove('show');
-      });
-
-      // iOS Safari hint (only if not installed)
       var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
       if (isIos && !isStandalone) {
         installText.textContent = "iPhone: Paylaş simgesi → Ana Ekrana Ekle";
         installBtn.style.display = 'none';
         installBar.classList.add('show');
-      }
-
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', function() {
-          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function() {});
-        });
       }
     })();
   </script>
