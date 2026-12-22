@@ -30,5 +30,22 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Hızlı Yoklama",
+      "short_name": "Yoklama",
+      "url": "/destek-personeli/?tab=yoklama"
+    },
+    {
+      "name": "QR Okut",
+      "short_name": "QR",
+      "url": "/destek-personeli/?tab=qr"
+    },
+    {
+      "name": "Evrak Tara",
+      "short_name": "Tarama",
+      "url": "/destek-personeli/?tab=tarama"
+    }
   ]
 }
