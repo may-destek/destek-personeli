@@ -42,6 +42,10 @@
     #installClose { background: transparent; border: none; color: #94A3B8; font-size: 18px; line-height: 1; padding: 4px 6px; cursor: pointer; }
     #offlineBox { display: none; position: fixed; inset: 0; z-index: 25; background: #0F766E; color: #fff; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 28px; text-align: center; }
     #offlineBox.show { display: flex; }
+    #offlineBox.thin { bottom: auto; flex-direction: row; gap: 8px; padding: calc(6px + env(safe-area-inset-top)) 10px 6px; background: #92400E; font-size: 12.5px; }
+    #offlineBox.thin h2 { font-size: 12.5px; }
+    #offlineBox.thin p, #offlineBox.thin #retryBtn { display: none; }
+    body.net-thin #appFrame { top: calc(30px + env(safe-area-inset-top)); height: calc(100% - 30px - env(safe-area-inset-top)); }
     #retryBtn { background: #fff; color: #0F766E; border: none; border-radius: 10px; padding: 10px 20px; font-weight: 800; font-size: 14px; cursor: pointer; }
   </style>
 </head>
@@ -96,33 +100,46 @@
           .catch(function(err) { console.warn('SW register:', err); });
       }
 
+      var appLoaded = false;
+      // Uygulama yüklendiyse yalnız ince üst şerit; hiç açılamadıysa tam ekran uyarı
+      function showOffline() {
+        offlineBox.classList.toggle('thin', appLoaded);
+        document.body.classList.toggle('net-thin', appLoaded);
+        offlineBox.classList.add('show');
+      }
+      function hideOffline() {
+        offlineBox.classList.remove('show', 'thin');
+        document.body.classList.remove('net-thin');
+      }
+
       function hideSplash() { if (splash) splash.classList.add('hide'); }
       function reloadFrame() {
         if (splash) splash.classList.remove('hide');
         frame.src = APP_URL + (APP_URL.indexOf('?') >= 0 ? '&' : '?') + '_t=' + Date.now();
       }
-      frame.addEventListener('load', hideSplash);
+      frame.addEventListener('load', function() { if (navigator.onLine) appLoaded = true; hideSplash(); });
       setTimeout(hideSplash, 4500);
 
       window.addEventListener('online', function() {
-        offlineBox.classList.remove('show');
+        hideOffline();
         if (wasOffline) {
           wasOffline = false;
-          reloadFrame();
+          // Açık uygulama yeniden yüklenmez; kuyruğunu kendisi gönderir
+          if (!appLoaded) reloadFrame();
         }
       });
       window.addEventListener('offline', function() {
         wasOffline = true;
-        offlineBox.classList.add('show');
+        showOffline();
       });
       retryBtn.addEventListener('click', function() {
         if (navigator.onLine) {
           wasOffline = false;
-          offlineBox.classList.remove('show');
+          hideOffline();
           reloadFrame();
         }
       });
-      if (!navigator.onLine) offlineBox.classList.add('show');
+      if (!navigator.onLine) showOffline();
 
       // Safe reload bridge from embedded Google Apps Script (no white screen!)
       window.addEventListener('message', function(event) {

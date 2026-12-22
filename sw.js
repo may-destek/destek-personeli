@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'kmbb-destek-pwa-shell-';
-const CACHE_NAME = CACHE_PREFIX + 'v21-9-5';
+const CACHE_NAME = CACHE_PREFIX + 'v22-0-1';
 const SHELL_ASSETS = [
   './',
   './index.html',
