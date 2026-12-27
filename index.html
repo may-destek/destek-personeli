@@ -117,7 +117,7 @@
         if (splash) splash.classList.remove('hide');
         frame.src = APP_URL + (APP_URL.indexOf('?') >= 0 ? '&' : '?') + '_t=' + Date.now();
       }
-      frame.addEventListener('load', function() { if (navigator.onLine) appLoaded = true; hideSplash(); });
+      frame.addEventListener('load', function() { if (navigator.onLine) appLoaded = true; hideSplash(); }); var tab = new URLSearchParams(window.location.search).get('tab'); if (tab) { frame.src = APP_URL + (APP_URL.indexOf('?') >= 0 ? '&' : '?') + 'tab=' + encodeURIComponent(tab); frame.addEventListener('load', function() { var sendOpenTab = function() { try { if (frame.contentWindow) frame.contentWindow.postMessage({ type: 'KMBB_OPEN_TAB', tab: tab }, '*'); } catch (e) {} }; sendOpenTab(); setTimeout(sendOpenTab, 400); }); }
       setTimeout(hideSplash, 4500);
 
       window.addEventListener('online', function() {
